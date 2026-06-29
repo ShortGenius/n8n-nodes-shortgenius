@@ -1,0 +1,55 @@
+{
+  "name": "n8n-nodes-shortgenius",
+  "version": "0.1.0",
+  "description": "n8n community node for ShortGenius — generate AI videos, images, and audio.",
+  "keywords": [
+    "n8n-community-node-package",
+    "shortgenius",
+    "video",
+    "ai",
+    "text-to-speech"
+  ],
+  "license": "MIT",
+  "homepage": "https://shortgenius.com/integrations/n8n",
+  "author": {
+    "name": "ShortGenius",
+    "email": "support@shortgenius.com",
+    "url": "https://shortgenius.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ShortGenius/n8n-nodes-shortgenius.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && npm run copy-icons",
+    "copy-icons": "node -e \"const fs=require('fs');const path=require('path');for (const dir of ['nodes/ShortGenius','nodes/ShortGeniusTrigger']) { fs.mkdirSync(path.join('dist',dir),{recursive:true}); for (const f of fs.readdirSync(dir).filter(n => n.endsWith('.svg'))) { fs.copyFileSync(path.join(dir,f), path.join('dist',dir,f)); } }\"",
+    "prepublishOnly": "npm run build",
+    "check-types": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/ShortGeniusApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ShortGenius/ShortGenius.node.js",
+      "dist/nodes/ShortGeniusTrigger/ShortGeniusTrigger.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.0",
+    "n8n-workflow": "1.91.0",
+    "typescript": "5.9.3"
+  }
+}
